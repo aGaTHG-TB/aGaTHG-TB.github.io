@@ -1,1 +1,575 @@
-test
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRM Sous-traitance | Calorifugeage ECS</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --text: #1f2a3d;
+      --subtle: #5f6f86;
+      --border: #d8e1ee;
+      --primary: #1f6fff;
+      --primary-soft: #ebf2ff;
+      --success: #20814a;
+      --warning: #a36407;
+      --danger: #c53232;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .wrapper {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 24px rgba(14, 41, 88, 0.05);
+    }
+
+    .header {
+      padding: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    h1 { margin: 0 0 4px; font-size: 1.45rem; }
+    h2 { margin: 0; font-size: 1.1rem; }
+    .subtle { margin: 0; color: var(--subtle); }
+
+    .pill {
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: #184aad;
+      border: 1px solid #ccdbff;
+      padding: 6px 10px;
+      font-size: .8rem;
+      font-weight: 600;
+      align-self: center;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 330px minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    .panel { padding: 14px; }
+
+    .stats {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .stat {
+      background: #f8fbff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .stat .label { color: var(--subtle); font-size: .85rem; }
+    .stat .value { font-size: 1.2rem; font-weight: 700; }
+
+    label {
+      display: block;
+      margin: 10px 0 4px;
+      font-size: .88rem;
+      color: var(--subtle);
+      font-weight: 600;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: .92rem;
+      background: #fff;
+    }
+
+    textarea { min-height: 72px; resize: vertical; }
+
+    .grid {
+      display: grid;
+      gap: 10px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--primary);
+      color: #fff;
+    }
+
+    button.secondary { background: #48566d; }
+    button.ghost { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+    button.danger { background: var(--danger); }
+
+    .toolbar {
+      display: grid;
+      gap: 10px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: 12px;
+    }
+
+    .table-wrap { overflow: auto; margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; text-align: left; }
+    th { font-size: .78rem; letter-spacing: .03em; color: var(--subtle); text-transform: uppercase; }
+
+    .status {
+      border-radius: 999px;
+      font-size: .75rem;
+      padding: 4px 8px;
+      font-weight: 700;
+      display: inline-block;
+      border: 1px solid transparent;
+    }
+
+    .st-a-contacter { background: #edf5ff; color: #1f4f9f; border-color: #cfe1ff; }
+    .st-relance { background: #fff6e9; color: var(--warning); border-color: #ffe0b3; }
+    .st-interesse { background: #e9f8ef; color: var(--success); border-color: #c6e9d2; }
+    .st-refus { background: #ffecec; color: var(--danger); border-color: #ffc9c9; }
+
+    .small-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .small-actions button { font-size: .78rem; padding: 6px 8px; }
+
+    .empty { text-align: center; color: var(--subtle); padding: 16px; }
+
+    .list {
+      margin: 10px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .list li {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
+      background: #fcfdff;
+      font-size: .86rem;
+    }
+
+    @media (max-width: 1080px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 760px) {
+      .grid, .toolbar { grid-template-columns: 1fr; }
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px; padding: 6px; }
+      td { border-bottom: 0; padding: 5px 4px; }
+      td::before { content: attr(data-label) ": "; font-weight: 700; color: var(--subtle); }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrapper">
+    <section class="card header">
+      <div>
+        <h1>CRM sous-traitance - Calorifugeage ECS</h1>
+        <p class="subtle">Version simple pour secrétaires : ajout rapide, suivi clair, relances prioritaires.</p>
+      </div>
+      <span class="pill" id="globalCount">0 entreprise</span>
+    </section>
+
+    <section class="layout">
+      <aside class="card panel">
+        <h2>Tableau de bord</h2>
+        <div class="stats">
+          <div class="stat"><div class="label">À contacter</div><div class="value" id="sAContacter">0</div></div>
+          <div class="stat"><div class="label">Relancées</div><div class="value" id="sRelance">0</div></div>
+          <div class="stat"><div class="label">Intéressées</div><div class="value" id="sInteresse">0</div></div>
+        </div>
+
+        <h2 style="margin-top:8px;">Relances à venir (7 jours)</h2>
+        <ul class="list" id="followupList"></ul>
+
+        <h2 style="margin-top:14px;">Actions</h2>
+        <div class="actions">
+          <button class="ghost" id="sampleBtn" type="button">Charger un exemple</button>
+          <button class="ghost" id="exportBtn" type="button">Exporter CSV</button>
+          <button class="danger" id="clearBtn" type="button">Vider la base</button>
+        </div>
+      </aside>
+
+      <section class="card panel">
+        <h2>Fiche entreprise</h2>
+        <p class="subtle">Remplir les champs essentiels puis enregistrer.</p>
+        <form id="companyForm">
+          <input id="companyId" type="hidden">
+          <div class="grid">
+            <div>
+              <label for="nom">Entreprise *</label>
+              <input id="nom" required placeholder="Nom de l'entreprise">
+            </div>
+            <div>
+              <label for="ville">Ville / département *</label>
+              <input id="ville" required placeholder="Ex: Bordeaux (33)">
+            </div>
+            <div>
+              <label for="contact">Contact principal</label>
+              <input id="contact" placeholder="Prénom Nom">
+            </div>
+            <div>
+              <label for="statut">Statut</label>
+              <select id="statut">
+                <option>À contacter</option>
+                <option>Relancé</option>
+                <option>Intéressé</option>
+                <option>Refus</option>
+              </select>
+            </div>
+            <div>
+              <label for="telephone">Téléphone</label>
+              <input id="telephone" type="tel" placeholder="06 00 00 00 00">
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input id="email" type="email" placeholder="contact@entreprise.fr">
+            </div>
+            <div>
+              <label for="dernierContact">Dernier contact</label>
+              <input id="dernierContact" type="date">
+            </div>
+            <div>
+              <label for="prochainSuivi">Date de relance</label>
+              <input id="prochainSuivi" type="date">
+            </div>
+          </div>
+          <label for="notes">Notes</label>
+          <textarea id="notes" placeholder="Disponibilités, zone géographique, commentaires..."></textarea>
+          <div class="actions">
+            <button type="submit">Enregistrer</button>
+            <button type="button" class="secondary" id="resetBtn">Nouvelle fiche</button>
+          </div>
+        </form>
+
+        <div class="toolbar">
+          <div>
+            <label for="search">Rechercher</label>
+            <input id="search" placeholder="Entreprise, ville, contact, email">
+          </div>
+          <div>
+            <label for="statusFilter">Filtrer par statut</label>
+            <select id="statusFilter">
+              <option value="">Tous</option>
+              <option>À contacter</option>
+              <option>Relancé</option>
+              <option>Intéressé</option>
+              <option>Refus</option>
+            </select>
+          </div>
+          <div>
+            <label for="followupFilter">Relance</label>
+            <select id="followupFilter">
+              <option value="">Toutes</option>
+              <option value="soon">Dans les 7 jours</option>
+              <option value="late">En retard</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Entreprise</th>
+                <th>Contact</th>
+                <th>Coordonnées</th>
+                <th>Statut</th>
+                <th>Relance</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="companyTableBody"></tbody>
+          </table>
+          <p class="empty" id="emptyState">Aucune entreprise enregistrée.</p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'ecs_calorifugeage_companies_v2';
+
+    const form = document.getElementById('companyForm');
+    const tableBody = document.getElementById('companyTableBody');
+    const emptyState = document.getElementById('emptyState');
+    const globalCount = document.getElementById('globalCount');
+    const followupList = document.getElementById('followupList');
+
+    const fields = {
+      id: document.getElementById('companyId'),
+      nom: document.getElementById('nom'),
+      ville: document.getElementById('ville'),
+      contact: document.getElementById('contact'),
+      telephone: document.getElementById('telephone'),
+      email: document.getElementById('email'),
+      statut: document.getElementById('statut'),
+      dernierContact: document.getElementById('dernierContact'),
+      prochainSuivi: document.getElementById('prochainSuivi'),
+      notes: document.getElementById('notes')
+    };
+
+    const searchInput = document.getElementById('search');
+    const statusFilter = document.getElementById('statusFilter');
+    const followupFilter = document.getElementById('followupFilter');
+
+    const statFields = {
+      aContacter: document.getElementById('sAContacter'),
+      relance: document.getElementById('sRelance'),
+      interesse: document.getElementById('sInteresse')
+    };
+
+    const normalizeStatus = (status) => status
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z]/g, '-');
+
+    function esc(text = '') {
+      return String(text)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+    }
+
+    function loadCompanies() {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    }
+
+    function saveCompanies(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function todayDate() {
+      return new Date(new Date().toDateString());
+    }
+
+    function dateDiffDays(target) {
+      if (!target) return null;
+      const base = todayDate().getTime();
+      const date = new Date(target + 'T00:00:00').getTime();
+      if (Number.isNaN(date)) return null;
+      return Math.round((date - base) / 86400000);
+    }
+
+    function getFormData() {
+      return {
+        id: fields.id.value || crypto.randomUUID(),
+        nom: fields.nom.value.trim(),
+        ville: fields.ville.value.trim(),
+        contact: fields.contact.value.trim(),
+        telephone: fields.telephone.value.trim(),
+        email: fields.email.value.trim(),
+        statut: fields.statut.value,
+        dernierContact: fields.dernierContact.value,
+        prochainSuivi: fields.prochainSuivi.value,
+        notes: fields.notes.value.trim(),
+        updatedAt: new Date().toISOString()
+      };
+    }
+
+    function resetForm() {
+      form.reset();
+      fields.id.value = '';
+      fields.statut.value = 'À contacter';
+    }
+
+    function renderDashboard(companies) {
+      statFields.aContacter.textContent = companies.filter((c) => c.statut === 'À contacter').length;
+      statFields.relance.textContent = companies.filter((c) => c.statut === 'Relancé').length;
+      statFields.interesse.textContent = companies.filter((c) => c.statut === 'Intéressé').length;
+
+      const soon = companies
+        .filter((c) => {
+          const diff = dateDiffDays(c.prochainSuivi);
+          return diff !== null && diff >= 0 && diff <= 7;
+        })
+        .sort((a, b) => a.prochainSuivi.localeCompare(b.prochainSuivi))
+        .slice(0, 5);
+
+      if (!soon.length) {
+        followupList.innerHTML = '<li>Aucune relance planifiée cette semaine.</li>';
+      } else {
+        followupList.innerHTML = soon
+          .map((c) => `<li><strong>${esc(c.nom)}</strong><br><span class="subtle">${esc(c.ville)} - ${esc(c.prochainSuivi)}</span></li>`)
+          .join('');
+      }
+    }
+
+    function buildTableRows(companies) {
+      const query = searchInput.value.trim().toLowerCase();
+      const status = statusFilter.value;
+      const follow = followupFilter.value;
+
+      return companies.filter((c) => {
+        const blob = [c.nom, c.ville, c.contact, c.email, c.telephone, c.notes].join(' ').toLowerCase();
+        const okQuery = !query || blob.includes(query);
+        const okStatus = !status || c.statut === status;
+
+        const diff = dateDiffDays(c.prochainSuivi);
+        const okFollow = !follow
+          || (follow === 'soon' && diff !== null && diff >= 0 && diff <= 7)
+          || (follow === 'late' && diff !== null && diff < 0);
+
+        return okQuery && okStatus && okFollow;
+      });
+    }
+
+    function render() {
+      const companies = loadCompanies();
+      const filtered = buildTableRows(companies);
+
+      renderDashboard(companies);
+      globalCount.textContent = `${companies.length} entreprise${companies.length > 1 ? 's' : ''}`;
+
+      tableBody.innerHTML = filtered.map((c) => {
+        const statusClass = `st-${normalizeStatus(c.statut)}`;
+        const diff = dateDiffDays(c.prochainSuivi);
+        let relance = c.prochainSuivi || '-';
+        if (diff !== null) {
+          if (diff < 0) relance = `${c.prochainSuivi} (retard ${Math.abs(diff)}j)`;
+          else if (diff === 0) relance = `${c.prochainSuivi} (aujourd'hui)`;
+        }
+
+        return `
+          <tr>
+            <td data-label="Entreprise"><strong>${esc(c.nom)}</strong><br><span class="subtle">${esc(c.ville)}</span></td>
+            <td data-label="Contact">${esc(c.contact || '-')}</td>
+            <td data-label="Coordonnées">${esc(c.telephone || '-')}<br><span class="subtle">${esc(c.email || '-')}</span></td>
+            <td data-label="Statut"><span class="status ${statusClass}">${esc(c.statut)}</span></td>
+            <td data-label="Relance">${esc(relance)}</td>
+            <td data-label="Actions">
+              <div class="small-actions">
+                <button type="button" class="secondary" onclick="editCompany('${c.id}')">Modifier</button>
+                <button type="button" class="danger" onclick="deleteCompany('${c.id}')">Supprimer</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      emptyState.style.display = filtered.length ? 'none' : 'block';
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = getFormData();
+      if (!data.nom || !data.ville) return;
+
+      const companies = loadCompanies();
+      const idx = companies.findIndex((c) => c.id === data.id);
+      if (idx >= 0) companies[idx] = data;
+      else companies.unshift(data);
+      saveCompanies(companies);
+      resetForm();
+      render();
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', resetForm);
+
+    window.editCompany = (id) => {
+      const company = loadCompanies().find((c) => c.id === id);
+      if (!company) return;
+      Object.keys(fields).forEach((k) => { fields[k].value = company[k] || ''; });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.deleteCompany = (id) => {
+      if (!confirm('Supprimer cette fiche entreprise ?')) return;
+      saveCompanies(loadCompanies().filter((c) => c.id !== id));
+      render();
+    };
+
+    searchInput.addEventListener('input', render);
+    statusFilter.addEventListener('change', render);
+    followupFilter.addEventListener('change', render);
+
+    document.getElementById('sampleBtn').addEventListener('click', () => {
+      const sample = [{
+        id: crypto.randomUUID(),
+        nom: 'Thermi-Est',
+        ville: 'Nancy (54)',
+        contact: 'Claire Pons',
+        telephone: '03 83 00 00 00',
+        email: 'c.pons@thermi-est.fr',
+        statut: 'Relancé',
+        dernierContact: '2026-02-20',
+        prochainSuivi: '2026-03-03',
+        notes: 'Recherche des équipes en renfort sur réseaux ECS.',
+        updatedAt: new Date().toISOString()
+      }];
+      if (!loadCompanies().length || confirm('Remplacer la base actuelle par un exemple ?')) {
+        saveCompanies(sample);
+        render();
+      }
+    });
+
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      if (!confirm('Effacer toutes les données locales ?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      resetForm();
+      render();
+    });
+
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      const companies = loadCompanies();
+      if (!companies.length) return alert('Aucune donnée à exporter.');
+
+      const headers = ['nom', 'ville', 'contact', 'telephone', 'email', 'statut', 'dernierContact', 'prochainSuivi', 'notes'];
+      const lines = [headers.join(';')].concat(
+        companies.map((c) => headers.map((h) => `"${String(c[h] || '').replaceAll('"', '""')}"`).join(';'))
+      );
+
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `prospection-calorifugeage-ecs-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    resetForm();
+    render();
+  </script>
+</body>
+</html>
